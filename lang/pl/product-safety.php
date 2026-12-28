@@ -6,7 +6,7 @@ return [
     'picture' => 'Obraz produktu',
     'type' => 'Typ',
     'batch_number' => 'Numer partii',
-    'serial_number' => 'Numer serii',
+    'serial_number' => 'Numer seryjny',
     'identifier' => 'Identyfikator produktu',
     'manufacturer' => 'Producent',
     'responsible_person' => 'Osoba odpowiedzialna',

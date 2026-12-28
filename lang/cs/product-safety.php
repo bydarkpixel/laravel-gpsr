@@ -5,7 +5,7 @@ return [
     'product' => 'Identifikace výrobku',
     'picture' => 'Vyobrazení výrobku',
     'type' => 'Typ',
-    'batch_number' => 'Série',
+    'batch_number' => 'Číslo šarže',
     'serial_number' => 'Sériové číslo',
     'identifier' => 'Identifikátor výrobku',
     'manufacturer' => 'Výrobce',
