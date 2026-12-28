@@ -1,0 +1,58 @@
+{
+    "name": "bydarkpixel/laravel-gpsr",
+    "description": "Keep the product safety information of your products and show it with every offer, as Article 19 of the EU General Product Safety Regulation asks.",
+    "keywords": ["laravel", "gpsr", "product-safety", "eu-regulation", "2023/988", "e-commerce"],
+    "license": "MIT",
+    "homepage": "https://github.com/bydarkpixel/laravel-gpsr",
+    "authors": [
+        {
+            "name": "DarkPixel",
+            "homepage": "https://dark-pixel.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-intl": "*",
+        "laravel/framework": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "DarkPixel\\Gpsr\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DarkPixel\\Gpsr\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "check": [
+            "pint --test",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DarkPixel\\Gpsr\\GpsrServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}
