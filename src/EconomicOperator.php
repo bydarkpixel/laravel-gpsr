@@ -115,7 +115,7 @@ class EconomicOperator extends Model
 
         // The EU code for Northern Ireland is not a country in the list of the intl extension.
         if ($this->country === 'XI') {
-            return trans('gpsr::product-safety.northern_ireland', locale: $locale);
+            return Labels::get('northern_ireland', $locale);
         }
 
         return Locale::getDisplayRegion('-'.$this->country, $locale) ?: $this->country;

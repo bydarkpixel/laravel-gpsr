@@ -3,6 +3,7 @@
 namespace DarkPixel\Gpsr\View;
 
 use DarkPixel\Gpsr\HasProductSafety;
+use DarkPixel\Gpsr\Labels;
 use DarkPixel\Gpsr\ProductSafety as ProductSafetyRecord;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Model;
@@ -35,7 +36,28 @@ class ProductSafety extends Component
 
     public function shouldRender(): bool
     {
-        return $this->safety !== null;
+        return $this->safety !== null && $this->hasContent($this->safety);
+    }
+
+    public function label(string $key): string
+    {
+        return Labels::get($key);
+    }
+
+    protected function hasContent(ProductSafetyRecord $safety): bool
+    {
+        $parts = [
+            $safety->type,
+            $safety->batch_number,
+            $safety->serial_number,
+            $safety->identifier,
+            $safety->manufacturer,
+            $safety->responsiblePerson,
+            $this->pictureUrl,
+            $this->warning,
+        ];
+
+        return array_filter($parts, filled(...)) !== [];
     }
 
     public function render(): View
