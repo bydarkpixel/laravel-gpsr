@@ -4,6 +4,7 @@ namespace DarkPixel\Gpsr;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Locale;
 
 /**
@@ -75,14 +76,33 @@ class EconomicOperator extends Model
     {
         $address = trim((string) $this->electronic_address);
 
-        if (filter_var($address, FILTER_VALIDATE_EMAIL, FILTER_FLAG_EMAIL_UNICODE)) {
-            [$user, $domain] = explode('@', $address, 2);
-
-            // "?" and "&" are allowed before the @ and would otherwise add mail headers.
-            return 'mailto:'.rawurlencode($user).'@'.$domain;
+        if (preg_match('~^https?://[^\s/?#]+\S*$~iu', $address) === 1) {
+            return $address;
         }
 
-        return preg_match('~^https?://[^\s/?#]+\S*$~iu', $address) === 1 ? $address : null;
+        return $this->mailLink($address);
+    }
+
+    protected function mailLink(string $address): ?string
+    {
+        if (! str_contains($address, '@')) {
+            return null;
+        }
+
+        // A quoted name can contain an @ too, so the domain starts after the last one.
+        $user = Str::beforeLast($address, '@');
+        $domain = Str::afterLast($address, '@');
+
+        if ($domain !== '' && ! Str::isAscii($domain)) {
+            $domain = idn_to_ascii($domain) ?: $domain;
+        }
+
+        if (! filter_var("{$user}@{$domain}", FILTER_VALIDATE_EMAIL, FILTER_FLAG_EMAIL_UNICODE)) {
+            return null;
+        }
+
+        // "?" and "&" are allowed before the @ and would otherwise add mail headers.
+        return 'mailto:'.rawurlencode($user).'@'.$domain;
     }
 
     public function countryName(?string $locale = null): ?string
