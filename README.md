@@ -234,6 +234,10 @@ composer check    # code style, static analysis and tests
 composer format   # fix the code style
 ```
 
+## Help
+
+Questions and bugs: [open an issue](https://github.com/bydarkpixel/laravel-gpsr/issues). If you want somebody to set this up for you, write to [DarkPixel](https://dark-pixel.com).
+
 ## License
 
 MIT
