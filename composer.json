@@ -1,7 +1,7 @@
 {
     "name": "bydarkpixel/laravel-gpsr",
     "description": "Keep the product safety information of your products and show it with every offer, as Article 19 of the EU General Product Safety Regulation asks.",
-    "keywords": ["laravel", "gpsr", "product-safety", "eu-regulation", "2023/988", "e-commerce"],
+    "keywords": ["laravel", "gpsr", "product-safety", "eu-regulation", "2023-988", "e-commerce"],
     "license": "MIT",
     "homepage": "https://github.com/bydarkpixel/laravel-gpsr",
     "authors": [
