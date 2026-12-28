@@ -1,5 +1,6 @@
 <?php
 
+use DarkPixel\Gpsr\Labels;
 use DarkPixel\Gpsr\Tests\Fixtures\Product;
 use Illuminate\Support\Facades\Blade;
 
@@ -51,6 +52,25 @@ test('the block speaks five languages', function (string $locale, string $manufa
     ['cs', 'Výrobce', 'Odpovědná osoba', 'Německo'],
     ['pl', 'Producent', 'Osoba odpowiedzialna', 'Niemcy'],
     ['de', 'Hersteller', 'Verantwortliche Person', 'Deutschland'],
+]);
+
+test('a regional language uses the texts of its language', function (string $locale, string $title) {
+    app()->setLocale($locale);
+
+    expect(text(block(product())))->toStartWith($title);
+})->with([
+    ['de_AT', 'Produktsicherheit'],
+    ['de-CH', 'Produktsicherheit'],
+    ['sk_SK', 'Bezpečnosť'],
+    ['fr_FR', 'Product safety'],
+]);
+
+test('batch and serial numbers have their own words', function (string $locale, string $batch, string $serial) {
+    expect(Labels::get('batch_number', $locale))->toBe($batch)
+        ->and(Labels::get('serial_number', $locale))->toBe($serial);
+})->with([
+    ['cs', 'Číslo šarže', 'Sériové číslo'],
+    ['pl', 'Numer partii', 'Numer seryjny'],
 ]);
 
 test('every language has the same texts', function (string $locale) {
@@ -121,5 +141,9 @@ test('empty parts are left out', function () {
 });
 
 test('a product without information renders nothing', function () {
-    expect(trim(block(Product::create())))->toBe('');
+    $empty = Product::create();
+    $empty->saveProductSafety(['type' => ' ', 'warnings' => ['en' => '']]);
+
+    expect(trim(block(Product::create())))->toBe('')
+        ->and(trim(block($empty)))->toBe('');
 });
