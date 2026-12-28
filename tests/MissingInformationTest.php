@@ -71,6 +71,10 @@ test('only an e-mail or a web address is an electronic address', function (strin
 })->with([
     ['safety@example.com', 'mailto:safety@example.com'],
     ['a?subject=x&b@example.com', 'mailto:a%3Fsubject%3Dx%26b@example.com'],
+    ['info@čajovňa.sk', 'mailto:info@xn--ajova-gya13b.sk'],
+    ['"a@b?bcc=x@y.com&c"@example.com', 'mailto:%22a%40b%3Fbcc%3Dx%40y.com%26c%22@example.com'],
+    ['safety@', null],
+    ['čajovňa.sk', null],
     ['https://example.com/contact', 'https://example.com/contact'],
     ['HTTP://example.com/kontakt-čeština', 'HTTP://example.com/kontakt-čeština'],
     ['javascript:alert(1)', null],
