@@ -23,11 +23,8 @@ Online shops in the EU have to show this information with every offer (General P
 
 You need PHP 8.3 or newer with the `intl` extension and Laravel 12 or 13.
 
-The package is not on Packagist yet, so tell Composer where it is:
-
 ```sh
-composer config repositories.gpsr vcs https://github.com/bydarkpixel/laravel-gpsr
-composer require bydarkpixel/laravel-gpsr:^0.1
+composer require bydarkpixel/laravel-gpsr
 php artisan migrate
 ```
 
